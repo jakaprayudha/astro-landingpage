@@ -1,0 +1,28 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import { ViewTransitions } from "astro:transitions";
+---
+<script is:inline>
+  const storedTheme = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  const theme = storedTheme ?? (prefersDark ? "dark" : "light");
+  document.documentElement.dataset.theme = theme;
+</script>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>IMZACK — Software Engineer</title>
+    <ViewTransitions />
+  </head>
+
+  <body class="bg-slate-950 text-slate-100 antialiased transition-colors duration-300">
+    <Navbar />
+    <main class="pt-24">
+      <slot />
+    </main>
+  </body>
+</html>

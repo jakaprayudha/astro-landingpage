@@ -1,0 +1,46 @@
+<nav class="fixed top-0 z-50 w-full border-b border-slate-800 bg-slate-950/70 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    
+    <!-- Brand -->
+    <a href="/" class="text-lg font-bold tracking-wide">
+      IMZACK
+    </a>
+
+    <!-- Menu + Toggle -->
+    <div class="flex items-center gap-6 text-sm text-slate-300">
+      <a href="#about" class="hover:text-white">About</a>
+      <a href="#projects" class="hover:text-white">Projects</a>
+      <a href="#pricing" class="hover:text-white">Services</a>
+      <a href="#contact" class="hover:text-white">Contact</a>
+
+      <!-- Theme Toggle -->
+      <button
+        id="theme-toggle"
+        aria-label="Toggle theme"
+        class="ml-2 rounded-lg border border-slate-700 px-3 py-2 text-sm hover:border-slate-500 transition"
+      >
+        🌙
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<script is:inline>
+  const btn = document.getElementById("theme-toggle");
+
+  function updateIcon(theme) {
+    btn.textContent = theme === "dark" ? "☀️" : "🌙";
+  }
+
+  updateIcon(document.documentElement.dataset.theme);
+
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme;
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    updateIcon(next);
+  });
+</script>

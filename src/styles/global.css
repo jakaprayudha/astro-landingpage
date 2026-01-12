@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+html {
+   scroll-behavior: smooth;
+}
+
+@import "tailwindcss";
+
+/* Light theme */
+:root {
+   --bg: theme(colors.white);
+   --text: theme(colors.slate.900);
+   --card-bg: theme(colors.slate.100);
+   --card-border: theme(colors.slate.300);
+   --muted: theme(colors.slate.600);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+   --bg: theme(colors.slate.950);
+   --text: theme(colors.slate.100);
+   --card-bg: theme(colors.slate.900);
+   --card-border: theme(colors.slate.800);
+   --muted: theme(colors.slate.400);
+}
+
+body {
+   background-color: var(--bg);
+   color: var(--text);
+}

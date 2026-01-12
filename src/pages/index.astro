@@ -1,0 +1,25 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import Welcome from "../components/Welcome.astro";
+import Features from "../components/Features.tsx";
+import Projects from "../components/Projects.astro";
+import Pricing from "../components/Pricing.tsx";
+import Contact from "../components/Contact.astro";
+---
+
+<MainLayout>
+  <Hero />
+  <Welcome />
+  <Projects />
+  <section id="features" class="mx-auto max-w-6xl px-6 py-24">
+	 <Features client:visible />
+  </section>
+  <section id="pricing" class="mx-auto max-w-6xl px-6 py-24">
+    <h2 class="text-center text-3xl font-bold mb-12">
+      Services
+    </h2>
+    <Pricing client:visible />
+  </section>
+  <Contact />
+</MainLayout>
